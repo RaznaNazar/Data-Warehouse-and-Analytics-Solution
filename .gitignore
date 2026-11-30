@@ -1,0 +1,37 @@
+# Visual Studio temporary files and caches
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.vsidx
+
+# Build artifacts and compilation outputs
+bin/
+obj/
+*.ispac
+*.asdatabase
+*.deploymentoptions
+*.deploymenttargets
+*.configsettings
+BuildLog.xml
+IncrementalShapshot.xml
+LastBuilt.xml
+
+# Power BI temporary files
+*.pbix.temp
+~$*.pbix
+
+# OS and system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Large datasets (>100MB cannot be pushed to GitHub)
+# The full 354MB raw CSV exceeds GitHub's limit. Use credit_card_transactions_sample.csv included in DataSets/
+credit_card_transactions.csv
+tranacstion raw.csv
+*.zip
+*.tar.gz
+*.7z
