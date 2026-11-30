@@ -1,0 +1,1646 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="3/27/2026 7:45:36 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="RAZNA"
+  DTS:CreatorName="RAZNA\ADMIN"
+  DTS:DTSID="{8FDF5541-F842-459B-972C-BD5D7FA4A591}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_Staging"
+  DTS:PackageType="5"
+  DTS:VersionBuild="47"
+  DTS:VersionGUID="{FAE0F3D8-1AFC-420F-8EA3-0F3DB6DCEC35}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{02DEB9FD-C0F3-4A7F-8EF4-1A8957B38460}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\ADMIN\OneDrive\Desktop\DWBI-A1\location.txt">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x0009_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="city"
+              DTS:DTSID="{DC68E78C-91A9-49C0-9E46-901520C13C84}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x0009_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="state"
+              DTS:DTSID="{BE4CDCDE-F7D7-4386-B7D2-E82C00942830}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x0009_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="lat"
+              DTS:DTSID="{9B42B147-4061-4767-867F-54FC3C5F66B7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x0009_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="long"
+              DTS:DTSID="{3A9DC020-4FCA-410E-80EF-F98E0408D5DF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="city_pop"
+              DTS:DTSID="{DA5A4BA2-821B-48A6-BB1F-81B9C0B181DE}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[RAZNA\RAZNANEW22.CreditCard_SourceDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4BF660D5-C033-46EF-839B-2EB398B1B663}"
+      DTS:ObjectName="RAZNA\RAZNANEW22.CreditCard_SourceDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=RAZNA\RAZNANEW22;Initial Catalog=CreditCard_SourceDB;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Load_Staging-{4BF660D5-C033-46EF-839B-2EB398B1B663}RAZNA\RAZNANEW22.CreditCard_SourceDB;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[RAZNA\RAZNANEW22.CreditCard_Staging]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C3C99653-68BC-4326-8CF8-022CA65D090B}"
+      DTS:ObjectName="RAZNA\RAZNANEW22.CreditCard_Staging">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=RAZNA\RAZNANEW22;Initial Catalog=CreditCard_Staging;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Load_Staging-{C3C99653-68BC-4326-8CF8-022CA65D090B}RAZNA\RAZNANEW22.CreditCard_Staging;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Extract Location Data to Staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{76F2F2A5-1FDC-44F9-88D9-DF70615D0CF5}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Location Data to Staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\Extract Location Data to Staging.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{18767C5C-5C6A-41FE-94A7-7F11DE6FBC0A}"
+          DTS:EventID="22"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{442565A9-B7A0-4E00-B0D5-DEF064ED1ED9}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Extract Location Data to Staging.EventHandlers[OnPreExecute]\Truncate Customer Addresses Staging Table"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{FA149320-F7B9-41FC-A12C-631679C241AB}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Truncate Customer Addresses Staging Table"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{AC5DD24C-D270-4BD8-88F8-7EC092A052EE}"
+                  SQLTask:SqlStatementSource="TRUNCATE TABLE StgLocation;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extract Location Data to Staging\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Location Data to Staging\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[city]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city]"
+                      length="50"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[city]"
+                      name="city"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[state]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[state]"
+                      length="50"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[state]"
+                      name="state"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[lat]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[lat]"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[lat]"
+                      name="lat"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[long]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[long]"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[long]"
+                      name="long"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[city_pop]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city_pop]"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[city_pop]"
+                      name="city_pop"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[state]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="state" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[lat]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="lat" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[long]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="long" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[city_pop]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="city_pop" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Location Data to Staging\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[StgLocation]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Location Data to Staging\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[RAZNA\RAZNANEW22.CreditCard_Staging]"
+                  connectionManagerRefId="Package.ConnectionManagers[RAZNA\RAZNANEW22.CreditCard_Staging]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[city]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="city"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[city]" />
+                    <inputColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[state]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="state"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[state]"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[state]" />
+                    <inputColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[lat]"
+                      cachedDataType="r8"
+                      cachedName="lat"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[lat]"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[lat]" />
+                    <inputColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[long]"
+                      cachedDataType="r8"
+                      cachedName="long"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[long]"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[long]" />
+                    <inputColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[city_pop]"
+                      cachedDataType="i4"
+                      cachedName="city_pop"
+                      externalMetadataColumnId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city_pop]"
+                      lineageId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output].Columns[city_pop]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="100"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[state]"
+                      dataType="wstr"
+                      length="50"
+                      name="state" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[lat]"
+                      dataType="r8"
+                      name="lat" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[long]"
+                      dataType="r8"
+                      name="long" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[city_pop]"
+                      dataType="i4"
+                      name="city_pop" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Location Data to Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Location Data to Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Location Data to Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Location Data to Staging\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extract Location Data to Staging.Paths[Flat File Source Output]"
+              endId="Package\Extract Location Data to Staging\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Flat File Source Output"
+              startId="Package\Extract Location Data to Staging\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Extract Transactions Data to Staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{ECE4C101-7489-4742-846F-0DFEB5A63918}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Extract Transactions Data to Staging">
+      <DTS:Variables />
+      <DTS:EventHandlers>
+        <DTS:EventHandler
+          DTS:refId="Package\Extract Transactions Data to Staging.EventHandlers[OnPreExecute]"
+          DTS:CreationName="OnPreExecute"
+          DTS:DTSID="{A6E3F708-482F-4FB1-B403-BBB13661241E}"
+          DTS:EventID="0"
+          DTS:EventName="OnPreExecute"
+          DTS:LocaleID="-1">
+          <DTS:Variables>
+            <DTS:Variable
+              DTS:CreationName=""
+              DTS:Description="The propagate property of the event"
+              DTS:DTSID="{327C0647-5F7E-4E9A-8798-43785BC0FD50}"
+              DTS:IncludeInDebugDump="6789"
+              DTS:Namespace="System"
+              DTS:ObjectName="Propagate">
+              <DTS:VariableValue
+                DTS:DataType="11">-1</DTS:VariableValue>
+            </DTS:Variable>
+          </DTS:Variables>
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\Extract Transactions Data to Staging.EventHandlers[OnPreExecute]\Truncate Transaction Staging Table"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{6FE6A56B-9F9D-4F0B-A706-B8F7C91325D4}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="Truncate Transaction Staging Table"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{AC5DD24C-D270-4BD8-88F8-7EC092A052EE}"
+                  SQLTask:SqlStatementSource="TRUNCATE TABLE StgTransactions;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+        </DTS:EventHandler>
+      </DTS:EventHandlers>
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Extract Transactions Data to Staging OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[StgTransactions]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[RAZNA\RAZNANEW22.CreditCard_Staging]"
+                  connectionManagerRefId="Package.ConnectionManagers[RAZNA\RAZNANEW22.CreditCard_Staging]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[trans_date_trans_time]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="trans_date_trans_time"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[trans_date_trans_time]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[trans_date_trans_time]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[cc_num]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="cc_num"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[cc_num]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[cc_num]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[merchant]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="merchant"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merchant]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merchant]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[category]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="category"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[category]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[category]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[amt]"
+                      cachedDataType="numeric"
+                      cachedName="amt"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[amt]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[amt]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[gender]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="gender"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[gender]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[gender]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[street]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="street"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[street]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[street]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[zip]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="zip"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[zip]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[zip]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[job]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="job"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[job]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[dob]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="dob"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[dob]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[dob]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[trans_num]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="trans_num"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[trans_num]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[trans_num]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[unix_time]"
+                      cachedDataType="i8"
+                      cachedName="unix_time"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[unix_time]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[unix_time]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[is_fraud]"
+                      cachedDataType="i4"
+                      cachedName="is_fraud"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[is_fraud]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[is_fraud]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[merch_zipcode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="merch_zipcode"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merch_zipcode]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merch_zipcode]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[merch_lat]"
+                      cachedDataType="r8"
+                      cachedName="merch_lat"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merch_lat]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merch_lat]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[merch_long]"
+                      cachedDataType="r8"
+                      cachedName="merch_long"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merch_long]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merch_long]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[first]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="first"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[first]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[first]" />
+                    <inputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="last"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[last]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[trans_date_trans_time]"
+                      dataType="dbTimeStamp"
+                      name="trans_date_trans_time" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[cc_num]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="cc_num" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merchant]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="merchant" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[category]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="category" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[amt]"
+                      dataType="numeric"
+                      name="amt"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="gender" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[street]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="street" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[zip]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="zip" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[job]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="job" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[dob]"
+                      dataType="wstr"
+                      length="10"
+                      name="dob" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[trans_num]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="trans_num" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[unix_time]"
+                      dataType="i8"
+                      name="unix_time" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[is_fraud]"
+                      dataType="i4"
+                      name="is_fraud" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merch_zipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="merch_zipcode" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merch_lat]"
+                      dataType="r8"
+                      name="merch_lat" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[merch_long]"
+                      dataType="r8"
+                      name="merch_long" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[trans_id]"
+                      dataType="i4"
+                      name="trans_id" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[first]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="first" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="last" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Extract Transactions Data to Staging OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[tranacstion raw NEW]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[RAZNA\RAZNANEW22.CreditCard_SourceDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[RAZNA\RAZNANEW22.CreditCard_SourceDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[Unnamed_0]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Unnamed_0]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[Unnamed_0]"
+                      name="Unnamed_0"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[trans_date_trans_time]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[trans_date_trans_time]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[trans_date_trans_time]"
+                      name="trans_date_trans_time"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[cc_num]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[cc_num]"
+                      length="20"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[cc_num]"
+                      name="cc_num"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merchant]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[merchant]"
+                      length="100"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merchant]"
+                      name="merchant"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[category]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category]"
+                      length="50"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[category]"
+                      name="category"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[amt]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[amt]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[amt]"
+                      name="amt"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[first]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[first]"
+                      length="50"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[first]"
+                      name="first"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[last]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last]"
+                      length="50"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[last]"
+                      name="last"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[gender]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gender]"
+                      length="10"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[gender]"
+                      name="gender"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[street]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[street]"
+                      length="100"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[street]"
+                      name="street"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[zip]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[zip]"
+                      length="10"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[zip]"
+                      name="zip"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[job]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job]"
+                      length="100"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[job]"
+                      name="job"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[dob]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[dob]"
+                      length="10"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[dob]"
+                      name="dob"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[trans_num]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[trans_num]"
+                      length="50"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[trans_num]"
+                      name="trans_num"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[unix_time]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[unix_time]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[unix_time]"
+                      name="unix_time"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merch_lat]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[merch_lat]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merch_lat]"
+                      name="merch_lat"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merch_long]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[merch_long]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merch_long]"
+                      name="merch_long"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[is_fraud]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[is_fraud]"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[is_fraud]"
+                      name="is_fraud"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merch_zipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[merch_zipcode]"
+                      length="10"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].Columns[merch_zipcode]"
+                      name="merch_zipcode"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Unnamed_0]"
+                      dataType="wstr"
+                      length="50"
+                      name="Unnamed_0" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[trans_date_trans_time]"
+                      dataType="dbTimeStamp"
+                      name="trans_date_trans_time" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[cc_num]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="cc_num" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[merchant]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="merchant" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="category" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[amt]"
+                      dataType="numeric"
+                      name="amt"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[first]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="first" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[last]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="last" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="gender" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[street]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="street" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[zip]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="zip" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[job]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="job" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[dob]"
+                      dataType="wstr"
+                      length="10"
+                      name="dob" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[trans_num]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="trans_num" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[unix_time]"
+                      dataType="i8"
+                      name="unix_time" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[merch_lat]"
+                      dataType="r8"
+                      name="merch_lat" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[merch_long]"
+                      dataType="r8"
+                      name="merch_long" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[is_fraud]"
+                      dataType="i4"
+                      name="is_fraud" />
+                    <externalMetadataColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[merch_zipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="merch_zipcode" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Unnamed_0]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Unnamed_0]"
+                      name="Unnamed_0" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[trans_date_trans_time]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[trans_date_trans_time]"
+                      name="trans_date_trans_time" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[cc_num]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[cc_num]"
+                      name="cc_num" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[merchant]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[merchant]"
+                      name="merchant" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category]"
+                      name="category" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[amt]"
+                      dataType="numeric"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[amt]"
+                      name="amt"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[first]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[first]"
+                      name="first" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[last]"
+                      name="last" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gender]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[gender]"
+                      name="gender" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[street]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[street]"
+                      name="street" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[zip]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[zip]"
+                      name="zip" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[job]"
+                      name="job" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[dob]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[dob]"
+                      name="dob" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[trans_num]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[trans_num]"
+                      name="trans_num" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[unix_time]"
+                      dataType="i8"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[unix_time]"
+                      name="unix_time" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[merch_lat]"
+                      dataType="r8"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[merch_lat]"
+                      name="merch_lat" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[merch_long]"
+                      dataType="r8"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[merch_long]"
+                      name="merch_long" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[is_fraud]"
+                      dataType="i4"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[is_fraud]"
+                      name="is_fraud" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[merch_zipcode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[merch_zipcode]"
+                      name="merch_zipcode" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Extract Transactions Data to Staging.Paths[OLE DB Source Output]"
+              endId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{8D8D11BB-B9B9-4EA3-B76B-803AB2E02813}"
+      DTS:From="Package\Extract Transactions Data to Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Extract Location Data to Staging" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="232,42.6666666666667"
+          Id="Package\Extract Location Data to Staging"
+          TopLeft="133.124994048849,88.9473674444281" />
+        <NodeLayout
+          Size="253.333333333334,42.6666666666667"
+          Id="Package\Extract Transactions Data to Staging"
+          TopLeft="124.874994663522,14.3947367444428" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="250.333327689519,57.0614034111095">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.8859640333186"
+              Start="0,0"
+              End="0,24.3859640333186">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.3859640333186" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Extract Location Data to Staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\Extract Location Data to Staging\OLE DB Destination"
+          TopLeft="182.249996710569,131.421048779319" />
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\Extract Location Data to Staging\Flat File Source"
+          TopLeft="194.874996250495,34.5789462734953" />
+        <EdgeLayout
+          Id="Package\Extract Location Data to Staging.Paths[Flat File Source Output]"
+          TopLeft="270.895829813865,77.245612940162">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54.1754358391574"
+              Start="0,0"
+              End="0,46.6754358391574">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.6754358391574" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <DtsEventHandler
+    design-time-name="Package\Extract Location Data to Staging.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="293.333333333334,42.6666666666667"
+          Id="Package\Extract Location Data to Staging.EventHandlers[OnPreExecute]\Truncate Customer Addresses Staging Table"
+          TopLeft="295.999991178513,63.9999980926514" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Location Data to Staging\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Extract Transactions Data to Staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="326,42.6666666666667"
+          Id="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source"
+          TopLeft="315.999990582466,60.9999981820584" />
+        <NodeLayout
+          Size="346.666666666667,42.6666666666667"
+          Id="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination"
+          TopLeft="313.999990642071,166.999995023012" />
+        <EdgeLayout
+          Id="Package\Extract Transactions Data to Staging.Paths[OLE DB Source Output]"
+          TopLeft="478.999990582466,103.666664848725">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.33333339293836,63.3333301742869"
+              Start="0,0"
+              End="8.33333339293836,55.8333301742869">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.6666650871435" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.6666650871435"
+                    Point2="0,31.6666650871435"
+                    Point3="4,31.6666650871435" />
+                  <mssgle:LineSegment
+                    End="4.33333339293836,31.6666650871435" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.33333339293836,31.6666650871435"
+                    Point2="8.33333339293836,31.6666650871435"
+                    Point3="8.33333339293836,35.6666650871435" />
+                  <mssgle:LineSegment
+                    End="8.33333339293836,55.8333301742869" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <DtsEventHandler
+    design-time-name="Package\Extract Transactions Data to Staging.EventHandlers[OnPreExecute]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="249.333333333334,42.6666666666667"
+          Id="Package\Extract Transactions Data to Staging.EventHandlers[OnPreExecute]\Truncate Transaction Staging Table"
+          TopLeft="335.99998998642,59.9999982118607" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Extract Transactions Data to Staging\Extract Transactions Data to Staging OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
