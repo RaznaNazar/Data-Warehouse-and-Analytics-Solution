@@ -112,11 +112,11 @@ erDiagram
 ## Project Structure
 
 - **ArchitectureDiagrams/**: Data warehouse architecture, ER diagram, and source-to-target data mapping diagrams (Draw.io format).
-- **CubeProject/**: SSAS Multidimensional project (`CubeProject.sln`) containing cube definitions, dimension hierarchies, and calculated measures.
+- **CubeProject/**: SSAS Multidimensional project (`CubeProject_IT23710856.sln`) containing cube definitions, dimension hierarchies, and calculated measures.
 - **DatabaseScripts/**: SQL Server DDL scripts for setting up `CreditCard_SourceDB`, `CreditCard_Staging`, and `CreditCard_DW`.
 - **DataSets/**: Input files including `credit_card_transactions_sample.csv`, `location.txt`, and `completion_updates.csv`.
 - **DataWarehouse/**: SSIS ETL project (`CreditCard_ETL_Project`) containing data profiling, staging loads, dimensional loading, and fact update packages.
-- **PowerBIReports/**: Interactive Power BI report file (`PowerBIReports.pbix`).
+- **PowerBIReports/**: Interactive Power BI report file (`PowerBIReports_IT23710856.pbix`).
 
 ---
 
@@ -138,12 +138,12 @@ Open SQL Server Management Studio (SSMS) and run the scripts in `DatabaseScripts
    - `Update_FactTransactions.dtsx` (handles incremental transaction status updates)
 
 ### 3. OLAP Cube Deployment (SSAS)
-1. Open `CubeProject/CubeProject.sln` in Visual Studio (with SSAS extension).
+1. Open `CubeProject/CubeProject_IT23710856.sln` in Visual Studio (with SSAS extension).
 2. In `Credit Card DW.ds`, verify the data source connection string points to `CreditCard_DW`.
 3. Right-click the project and select **Deploy**.
 4. Once deployed, process the cube (`Credit Card DW.cube`) using **Process Full**.
 
 ### 4. Power BI Dashboard
-1. Open `PowerBIReports/PowerBIReports.pbix` in Microsoft Power BI Desktop.
+1. Open `PowerBIReports/PowerBIReports_IT23710856.pbix` in Microsoft Power BI Desktop.
 2. If needed, refresh data sources to point to your local SQL Server or SSAS cube instance.
 3. Review the analytics pages covering transaction trends, customer segmentation, fraud patterns, and merchant breakdown.
